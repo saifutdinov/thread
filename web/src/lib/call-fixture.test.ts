@@ -66,7 +66,7 @@ test('SFU media port is probed with UDP rather than TCP', async () => {
     },
   });
   vm.runInContext(
-    source.slice(source.indexOf('const freePort ='), source.indexOf('const port =')) + '\nglobalThis.probe = freePort;',
+    source.slice(source.indexOf('const freePort ='), source.indexOf('const signalPort =')) + '\nglobalThis.probe = freePort;',
     context,
   );
   const port = await (context.probe as (protocol: string) => Promise<number>)('udp');
